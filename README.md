@@ -1,3 +1,42 @@
+# React Native Product Scanner
+
+This project demonstrates a basic product price lookup application built with **React Native** and a small **Node.js/Express** backend. Users can register, log in, scan product barcodes, and see pricing information pulled from a remote database. Unknown products can be submitted for administrator approval.
+
+## Server
+
+The Express server lives in the `server` directory and stores data in simple JSON files. It exposes the following endpoints:
+
+- `POST /register` – create a user account.
+- `POST /login` – return an auth token for subsequent requests.
+- `GET /product/:barcode` – fetch product information (requires auth).
+- `POST /product` – submit a new product for approval (requires auth).
+
+Run the server with:
+
+```sh
+cd server
+npm install
+npm start
+```
+
+## Mobile App
+
+The React Native app lives at the project root. After starting the server, run the app with Metro as usual:
+
+```sh
+# start Metro
+npm start
+
+# in another terminal
+npm run android # or npm run ios
+```
+
+The app contains screens for registering, logging in, scanning barcodes, viewing product details, and submitting missing products.
+
+---
+
+The remainder of this README contains the default React Native CLI instructions.
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
